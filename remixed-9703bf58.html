@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Blue Green Team - Your Trusted Partner in Property Maintenance & Construction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4FC3F7 0%, #81C784 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span:first-child {
+            color: #4FC3F7;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo span:last-child {
+            color: #81C784;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.9) 0%, rgba(129, 199, 132, 0.9) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23e8f5e9" width="1200" height="800"/><path fill="%234FC3F7" opacity="0.1" d="M0,400 Q300,300 600,400 T1200,400 L1200,800 L0,800 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #81C784;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(129, 199, 132, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: white;
+            color: #4FC3F7;
+        }
+
+        .cta-button.secondary:hover {
+            box-shadow: 0 6px 20px rgba(79, 195, 247, 0.3);
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #4FC3F7, #81C784);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-text h3 {
+            color: #4FC3F7;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .feature-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #4FC3F7, #81C784);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #4FC3F7;
+            box-shadow: 0 10px 35px rgba(79, 195, 247, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            color: #4FC3F7;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .reviews-section {
+            background: linear-gradient(135deg, #e3f2fd 0%, #e8f5e9 100%);
+            padding: 5rem 2rem;
+        }
+
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .reviewer {
+            font-weight: 600;
+            color: #4FC3F7;
+        }
+
+        .gallery-section {
+            padding: 5rem 2rem;
+            background: #f5f5f5;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            aspect-ratio: 1;
+            background: #f0f0f0;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #4FC3F7 0%, #81C784 100%);
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-section h2 {
+            color: white;
+            -webkit-text-fill-color: white;
+            margin-bottom: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            z-index: 999;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, #4FC3F7 0%, #81C784 100%);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                padding: 0.75rem 2rem;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span>THE BLUE</span>
+                <span>GREEN TEAM</span>
+            </div>
+            <nav id="nav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Your Trusted Partner in Property Maintenance & Construction</h1>
+        <p>Leading provider of electrical, HVAC, plumbing, security systems, and building services across South Africa</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="cta-button">📞 Get a Quote</a>
+            <a href="https://wa.me/27836663885" class="cta-button secondary">💬 WhatsApp Us</a>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <h2>About The Blue Green Team</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Excellence in Every Project</h3>
+                <p>Founded and led by Julian Naidoo, The Blue Green Team is a premier South African company specializing in comprehensive facility maintenance and construction services. Based in Pretoria, we serve clients across the country with professionalism and expertise.</p>
+                <p>Our team of qualified professionals brings years of experience in delivering high-quality solutions for residential, commercial, and industrial properties. We pride ourselves on our commitment to excellence, reliability, and customer satisfaction.</p>
+                <div class="feature-badges">
+                    <span class="badge">✓ Insurance Approved</span>
+                    <span class="badge">✓ Licensed & Certified</span>
+                    <span class="badge">✓ 24/7 Emergency Service</span>
+                    <span class="badge">✓ Quality Guaranteed</span>
+                </div>
+            </div>
+            <div class="about-image">
+                <div style="background: linear-gradient(135deg, #4FC3F7, #81C784); border-radius: 15px; padding: 3rem; text-align: center; color: white;">
+                    <div style="font-size: 5rem; margin-bottom: 1rem;">🏗️</div>
+                    <h3 style="margin-bottom: 1rem;">Professional Service Delivery</h3>
+                    <p>Trusted by hundreds of satisfied customers across South Africa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <h2>Our Comprehensive Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🔧</span>
+                <h3>Plumbing Services</h3>
+                <p>Complete plumbing solutions including installations, repairs, leak detection, pipe replacement, drain cleaning, and emergency plumbing services. Our certified plumbers ensure quality workmanship on every job.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">⚡</span>
+                <h3>Electrical Services</h3>
+                <p>Professional electrical installations, repairs, rewiring, circuit breaker upgrades, lighting solutions, and electrical safety inspections. Fully licensed electricians for all your power needs.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">❄️</span>
+                <h3>HVAC Systems</h3>
+                <p>Expert air conditioning installation, maintenance, and repairs. Heating and cooling solutions, ductwork services, and climate control systems for optimal comfort year-round.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">📹</span>
+                <h3>Security Systems</h3>
+                <p>Advanced CCTV installations, alarm systems, access control, gate motors, garage door automation, and comprehensive security solutions to protect your property.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🏗️</span>
+                <h3>Building & Construction</h3>
+                <p>Complete construction services including renovations, extensions, structural work, painting, tiling, roofing, and general building maintenance for residential and commercial properties.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🏪</span>
+                <h3>Shop Fitting</h3>
+                <p>Professional shop fitting and commercial interior solutions. Custom designs, installations, and fit-outs for retail spaces, offices, and commercial establishments.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+        <div class="reviews-container">
+            <h2 style="background: linear-gradient(135deg, #4FC3F7, #81C784); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">What Our Customers Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Excellent service! The Blue Green Team installed our HVAC system and the work was completed professionally and on time. Julian and his team were responsive and thorough. Highly recommended!"</p>
+                    <p class="reviewer">- Sarah M., Pretoria</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Called them for an emergency plumbing issue and they arrived within hours. Fixed the problem quickly and professionally. Their rates are fair and the quality of work is outstanding."</p>
+                    <p class="reviewer">- David K., Johannesburg</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"We've used The Blue Green Team for multiple projects including electrical work and security system installation. They're reliable, skilled, and always deliver quality work. Our go-to maintenance company!"</p>
+                    <p class="reviewer">- Michael T., Centurion</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Professional team that completed our office renovation on schedule and within budget. The attention to detail and quality of workmanship exceeded our expectations. Insurance approved work gave us peace of mind."</p>
+                    <p class="reviewer">- Lisa R., Sandton</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Best construction company we've worked with. From initial consultation to project completion, everything was handled professionally. The team is knowledgeable, courteous, and delivers excellent results."</p>
+                    <p class="reviewer">- James P., Midrand</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Efficient, reliable, and professional. The Blue Green Team installed our gate motor and security cameras. The installation was seamless and they provided excellent after-sales support. Definitely recommend!"</p>
+                    <p class="reviewer">- Angela N., Pretoria East</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+        <h2 style="background: linear-gradient(135deg, #4FC3F7, #81C784); -webkit-background-clip: text; -webkit-text-fill-color: transparent; max-width: 1200px; margin: 0 auto 3rem;">Our Recent Projects</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&h=600&fit=crop&q=80" alt="Plumbing Installation" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Plumbing Installation</h4>
+                    <p>Professional pipe fitting & repairs</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&h=600&fit=crop&q=80" alt="Electrical Work" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Electrical Systems</h4>
+                    <p>Complete electrical installations</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&h=600&fit=crop&q=80" alt="HVAC Installation" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>HVAC Systems</h4>
+                    <p>Air conditioning & climate control</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=600&fit=crop&q=80" alt="Construction Project" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Building Construction</h4>
+                    <p>New builds & renovations</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&h=600&fit=crop&q=80" alt="Security Systems" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Security Systems</h4>
+                    <p>CCTV & access control</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=600&fit=crop&q=80" alt="Commercial Fit-Out" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Shop Fitting</h4>
+                    <p>Commercial interior solutions</p>
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; color: #666;">Contact us to see our full portfolio of completed projects</p>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <h2>Get In Touch</h2>
+            <p style="text-align: center; font-size: 1.2rem;">Ready to start your project? Contact us today for a free consultation and quote!</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Call Us</h3>
+                    <a href="tel:+27836663885">+27 83 666 3885</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/27836663885">Message on WhatsApp</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <p>Serving Pretoria, Johannesburg<br>& Surrounding Areas</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: rgba(255,255,255,0.15); border-radius: 15px; backdrop-filter: blur(10px);">
+                <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Why Choose The Blue Green Team?</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                    <div>✓ Insurance Approved Work</div>
+                    <div>✓ Licensed Professionals</div>
+                    <div>✓ Quality Guaranteed</div>
+                    <div>✓ Competitive Pricing</div>
+                    <div>✓ 24/7 Emergency Service</div>
+                    <div>✓ Free Consultations</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 The Blue Green Team - Property Maintenance & Construction. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">Founded by Julian Naidoo | Serving South Africa with Excellence</p>
+    </footer>
+
+    <a href="https://wa.me/27836663885" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        💬
+    </a>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('nav').classList.remove('active');
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
